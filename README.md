@@ -2,7 +2,7 @@
 
 A 560-mod Craftoria server running on Oracle Cloud's 2-core ARM free tier, plus the record of getting it there.
 
-Start with the [build log](docs/build-log.md) for how it was set up and why, and [incidents](docs/incidents.md) for every outage and what it changed. The rest is the operating manual.
+Start with the [build log](docs/build-log.md) for how it was set up and why, [setup commands](docs/setup-commands.md) for every command in order, and [incidents](docs/incidents.md) for every outage and what it changed. The rest is the operating manual.
 
 ## At a glance
 
@@ -43,6 +43,7 @@ Startup takes about 5 minutes. "Connection refused" during that time is normal.
 
 | Path | What it is |
 |---|---|
+| [docs/setup-commands.md](docs/setup-commands.md) | Every command, in order, from empty Oracle account to running server |
 | [docs/build-log.md](docs/build-log.md) | Setup from zero: host choice, wizard, firewall, pregeneration, first join |
 | [docs/incidents.md](docs/incidents.md) | Postmortems for every outage |
 | [docs/operations.md](docs/operations.md) | Connecting, copying files, running the server, backups |

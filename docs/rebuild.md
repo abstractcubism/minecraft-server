@@ -1,6 +1,6 @@
 # Rebuild from scratch
 
-Use this if the VM is lost. Needs a world backup from the PC.
+Use this if the VM is lost. Needs a world backup from the PC. This is the short version. The full command list is in [setup-commands.md](setup-commands.md).
 
 1. **Instance.** Ubuntu 24.04, VM.Standard.A1.Flex, 2 OCPU, 12 GB, burstable off, public subnet, 100 GB boot volume at 10 VPU. If the wizard cannot assign a public IP, add an ephemeral one on the VNIC after creation.
 2. **Firewall.** Follow `server/firewall.md`.

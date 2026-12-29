@@ -1,6 +1,8 @@
 # Craftoria Minecraft Server
 
-Runbook and config for the Craftoria Minecraft server on Oracle Cloud.
+A 560-mod Craftoria server running on Oracle Cloud's 2-core ARM free tier, plus the record of getting it there.
+
+Start with the [build log](docs/build-log.md) for how it was set up and why, and [incidents](docs/incidents.md) for every outage and what it changed. The rest is the operating manual.
 
 ## At a glance
 
@@ -41,11 +43,12 @@ Startup takes about 5 minutes. "Connection refused" during that time is normal.
 
 | Path | What it is |
 |---|---|
+| [docs/build-log.md](docs/build-log.md) | Setup from zero: host choice, wizard, firewall, pregeneration, first join |
+| [docs/incidents.md](docs/incidents.md) | Postmortems for every outage |
 | [docs/operations.md](docs/operations.md) | Connecting, copying files, running the server, backups |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Known failures and their fixes |
 | [docs/mods-and-players.md](docs/mods-and-players.md) | Extra mods, adding mods, onboarding a player |
 | [docs/rebuild.md](docs/rebuild.md) | Rebuilding the server from scratch with the files below |
-| [docs/history.md](docs/history.md) | What changed and why |
 | `server/systemd/craftoria.service` | systemd unit |
 | `server/system/` | needrestart exclusion and apt timer overrides |
 | `server/java-args.yaml` | RAM and JVM flags for `server-setup-config.yaml` |
@@ -66,3 +69,9 @@ This repo is public, so personal details are replaced:
 | `<SERVER_IP>` | The instance's public IP |
 | `<your-key>.key` | Your private SSH key file. Never commit it. |
 | `<instance-name>` | The Oracle instance hostname |
+
+## Open items
+
+- The stop step can hang on a half-loaded server. It should skip waiting when the server has not finished starting.
+- `server/mc-monitor.sh` has the corrected ready check but is not enabled.
+- Delete the unused VCN from the first instance attempt.

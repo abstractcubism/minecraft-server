@@ -1,0 +1,5 @@
+# Lines changed from the defaults in ~/craftoria/server.properties
+white-list=true
+enforce-whitelist=true
+max-tick-time=180000
+online-mode=true
